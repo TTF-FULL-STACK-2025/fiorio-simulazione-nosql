@@ -3,61 +3,236 @@
 1. Tutti i clienti di tier `gold`.
 
 ```json
-
+{
+  tier: "gold"
+}
 ```
 
 2. Clienti con età tra 25 e 40 anni (estremi inclusi) che abitano a `Milano` **oppure** `Roma`.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        age: {
+          $gte: 25,
+          $lte: 40
+        },
+        $or: [
+          {
+            "address.city": "Milano"
+          },
+          {
+            "address.city": "Roma"
+          }
+        ]
+      }
+  }
+]
 ```
 
 3. Clienti che **non** hanno il campo `phone`.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        phone: {$exists: false}
+      }
+  }
+]
 ```
 
 4. Clienti con `tier` `gold` o `silver` e almeno un interesse: restituisci solo `name`, `tier` e `address.city`, senza `_id`.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        $or: [
+          {
+            tier: "gold"
+          },
+          {
+            tier: "silver"
+          }
+        ],
+        interests: {
+          $ne: []
+        }
+      }
+  },
+  {
+    $project:
+      /**
+       * specifications: The fields to
+       *   include or exclude.
+       */
+      {
+        name: 1,
+        tier: 1,
+        "address.city": 1,
+        _id: 0
+      }
+  }
+]
 ```
 
 5. Prodotti della categoria `elettronica` con prezzo inferiore a 100, ordinati per prezzo decrescente.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        category: "elettronica",
+        price: {
+          $lt: 100
+        }
+      }
+  },
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        price: -1
+      }
+  }
+]
 ```
 
 6. Prodotti che hanno il tag `offerta` e stock maggiore di 0.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        tags: {
+          $in: ["offerta"]
+        },
+        stock: {
+          $gt: 0
+        }
+      }
+  }
+]
 ```
 
 7. I 5 prodotti con rating più alto (a parità di rating, il più economico per primo).
 
 ```json
-
+[
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        rating: -1,
+        price: 1
+      }
+  },
+  {
+    $limit:
+      /**
+       * Provide the number of documents to limit.
+       */
+      5
+  }
+]
 ```
 
 8. Terza pagina di prodotti ordinati per nome crescente, con pagine da 10 elementi (cioè i prodotti dal 21° al 30°).
 
 ```json
-
+[
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        name: 1
+      }
+  },
+  {
+    $skip:
+      /**
+       * Provide the number of documents to skip.
+       */
+      20
+  },
+  {
+    $limit:
+      /**
+       * Provide the number of documents to limit.
+       */
+      10
+  }
+]
 ```
 
 9.  Ordini consegnati (`delivered`) pagati con `paypal` il cui totale è superiore a 300.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        status: "delivered",
+        paymentMethod: "paypal",
+        total: {
+          $gt: 300
+        }
+      }
+  }
+]
 ```
 
 10. Ordini che contengono almeno una riga con `qty` maggiore o uguale a 3 (suggerimento: `$elemMatch` o dot notation).
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        items: {
+          $elemMatch: {
+            qty: {
+              $gte: 3
+            }
+          }
+        }
+      }
+  }
+]
 ```
 
 
