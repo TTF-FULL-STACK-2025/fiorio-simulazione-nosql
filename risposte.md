@@ -196,7 +196,21 @@
 9.  Ordini consegnati (`delivered`) pagati con `paypal` il cui totale è superiore a 300.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        status: "delivered",
+        paymentMethod: "paypal",
+        total: {
+          $gt: 300
+        }
+      }
+  }
+]
 ```
 
 10. Ordini che contengono almeno una riga con `qty` maggiore o uguale a 3 (suggerimento: `$elemMatch` o dot notation).
