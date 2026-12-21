@@ -11,7 +11,28 @@
 2. Clienti con età tra 25 e 40 anni (estremi inclusi) che abitano a `Milano` **oppure** `Roma`.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        age: {
+          $gte: 25,
+          $lte: 40
+        },
+        $or: [
+          {
+            "address.city": "Milano"
+          },
+          {
+            "address.city": "Roma"
+          }
+        ]
+      }
+  }
+]
 ```
 
 3. Clienti che **non** hanno il campo `phone`.
