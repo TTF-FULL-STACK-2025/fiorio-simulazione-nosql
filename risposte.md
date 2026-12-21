@@ -142,7 +142,25 @@
 7. I 5 prodotti con rating più alto (a parità di rating, il più economico per primo).
 
 ```json
-
+[
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        rating: -1,
+        price: 1
+      }
+  },
+  {
+    $limit:
+      /**
+       * Provide the number of documents to limit.
+       */
+      5
+  }
+]
 ```
 
 8. Terza pagina di prodotti ordinati per nome crescente, con pagine da 10 elementi (cioè i prodotti dal 21° al 30°).
