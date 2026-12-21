@@ -166,7 +166,31 @@
 8. Terza pagina di prodotti ordinati per nome crescente, con pagine da 10 elementi (cioè i prodotti dal 21° al 30°).
 
 ```json
-
+[
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        name: 1
+      }
+  },
+  {
+    $skip:
+      /**
+       * Provide the number of documents to skip.
+       */
+      20
+  },
+  {
+    $limit:
+      /**
+       * Provide the number of documents to limit.
+       */
+      10
+  }
+]
 ```
 
 9.  Ordini consegnati (`delivered`) pagati con `paypal` il cui totale è superiore a 300.
