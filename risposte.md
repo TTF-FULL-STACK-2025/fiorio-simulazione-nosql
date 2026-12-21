@@ -461,7 +461,65 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 6. I 5 prodotti più venduti in termini di quantità totale (`$unwind` su `items`, escludi gli ordini annullati), con nome del prodotto e quantità venduta.
 
 ```json
-
+[
+  {
+    $match: {
+      status: {
+        $ne: "cancelled"
+      }
+    }
+  },
+  {
+    $unwind: "$items"
+  },
+  {
+    $group: {
+      _id: "$items.productId",
+      quantitaVenduta: {
+        $sum: "$items.qty"
+      }
+    }
+  },
+  {
+    $sort: {
+      quantitaVenduta: -1
+    }
+  },
+  {
+    $limit: 5
+  },
+  {
+    $lookup:
+      /**
+       * from: The target collection.
+       * localField: The local join field.
+       * foreignField: The target join field.
+       * as: The name for the results.
+       * pipeline: Optional pipeline to run on the foreign collection.
+       * let: Optional variables to use in the pipeline field stages.
+       */
+      {
+        from: "products",
+        localField: "_id",
+        foreignField: "_id",
+        as: "result"
+      }
+  },
+  {
+    $project:
+      /**
+       * specifications: The fields to
+       *   include or exclude.
+       */
+      {
+        _id: 0,
+        NomeProdotto: {
+          $first: "$result.name"
+        },
+        quantitaVenduta: 1
+      }
+  }
+]
 ```
 
 7. Ricavo (qty × unitPrice) per categoria di prodotto, solo ordini `delivered`, ordinato per ricavo decrescente. (Servono `$unwind` + `$lookup` + `$group`.)
