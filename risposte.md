@@ -121,7 +121,22 @@
 6. Prodotti che hanno il tag `offerta` e stock maggiore di 0.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        tags: {
+          $in: ["offerta"]
+        },
+        stock: {
+          $gt: 0
+        }
+      }
+  }
+]
 ```
 
 7. I 5 prodotti con rating più alto (a parità di rating, il più economico per primo).
