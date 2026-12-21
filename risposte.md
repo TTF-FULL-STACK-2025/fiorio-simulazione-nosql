@@ -307,7 +307,37 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 3. Per ogni mese del 2023 (campo `orderDate`): numero di ordini e incasso totale (`total`), esclusi gli ordini `cancelled`. Ordina per mese crescente.
 
 ```json
-
+[
+  {
+    $match: {
+      status: {
+        $ne: "cancelled"
+      },
+      orderDate: {
+        $gte: new Date("2023-01-01"),
+        $lt: new Date("2024-01-01")
+      }
+    }
+  },
+  {
+    $group: {
+      _id: {
+        $month: "$orderDate"
+      },
+      NumeroOrdini: {
+        $sum: 1
+      },
+      IncassoTotale: {
+        $sum: "$total"
+      }
+    }
+  },
+  {
+    $sort: {
+      _id: 1
+    }
+  }
+]
 ```
 
 4. I 5 clienti che hanno speso di più (somma di `total`, esclusi gli annullati). Il risultato deve contenere nome del cliente (non solo l'id), numero di ordini e totale speso.
