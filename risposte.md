@@ -1,0 +1,114 @@
+## Parte 1 – Query semplici (30 punti, 3 per esercizio)
+
+1. Tutti i clienti di tier `gold`.
+
+```json
+
+```
+
+2. Clienti con età tra 25 e 40 anni (estremi inclusi) che abitano a `Milano` **oppure** `Roma`.
+
+```json
+
+```
+
+3. Clienti che **non** hanno il campo `phone`.
+
+```json
+
+```
+
+4. Clienti con `tier` `gold` o `silver` e almeno un interesse: restituisci solo `name`, `tier` e `address.city`, senza `_id`.
+
+```json
+
+```
+
+5. Prodotti della categoria `elettronica` con prezzo inferiore a 100, ordinati per prezzo decrescente.
+
+```json
+
+```
+
+6. Prodotti che hanno il tag `offerta` e stock maggiore di 0.
+
+```json
+
+```
+
+7. I 5 prodotti con rating più alto (a parità di rating, il più economico per primo).
+
+```json
+
+```
+
+8. Terza pagina di prodotti ordinati per nome crescente, con pagine da 10 elementi (cioè i prodotti dal 21° al 30°).
+
+```json
+
+```
+
+9.  Ordini consegnati (`delivered`) pagati con `paypal` il cui totale è superiore a 300.
+
+```json
+
+```
+
+10. Ordini che contengono almeno una riga con `qty` maggiore o uguale a 3 (suggerimento: `$elemMatch` o dot notation).
+
+```json
+
+```
+
+
+## Parte 2 – Aggregazioni (40 punti, 5 per esercizio)
+
+Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `risposte.md`.
+
+1. Numero di ordini per `status`, ordinati dal più numeroso.
+
+```json
+
+```
+
+2. Per ogni categoria di prodotto: prezzo medio, prezzo massimo e numero di prodotti. Ordina per prezzo medio decrescente.
+
+```json
+
+```
+
+3. Per ogni mese del 2023 (campo `orderDate`): numero di ordini e incasso totale (`total`), esclusi gli ordini `cancelled`. Ordina per mese crescente.
+
+```json
+
+```
+
+4. I 5 clienti che hanno speso di più (somma di `total`, esclusi gli annullati). Il risultato deve contenere nome del cliente (non solo l'id), numero di ordini e totale speso.
+
+```json
+
+```
+
+5. Per ogni ordine, aggiungi i dati del cliente tramite `$lookup`; restituisci solo `_id` dell'ordine, `total` e `name` e `address.city` del cliente. Mostra gli ordini la cui `shippingCity` è **diversa** dalla città di residenza del cliente.
+
+```json
+
+```
+
+6. I 5 prodotti più venduti in termini di quantità totale (`$unwind` su `items`, escludi gli ordini annullati), con nome del prodotto e quantità venduta.
+
+```json
+
+```
+
+7. Ricavo (qty × unitPrice) per categoria di prodotto, solo ordini `delivered`, ordinato per ricavo decrescente. (Servono `$unwind` + `$lookup` + `$group`.)
+
+```json
+
+```
+
+8. Per ogni tier di cliente: numero di clienti che hanno effettuato almeno un ordine e spesa media per cliente. (Suggerimento: raggruppa prima per cliente, poi per tier.)
+
+```json
+
+```
