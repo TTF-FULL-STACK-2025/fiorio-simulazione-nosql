@@ -216,7 +216,23 @@
 10. Ordini che contengono almeno una riga con `qty` maggiore o uguale a 3 (suggerimento: `$elemMatch` o dot notation).
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        items: {
+          $elemMatch: {
+            qty: {
+              $gte: 3
+            }
+          }
+        }
+      }
+  }
+]
 ```
 
 
