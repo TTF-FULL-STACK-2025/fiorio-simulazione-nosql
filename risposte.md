@@ -54,7 +54,40 @@
 4. Clienti con `tier` `gold` o `silver` e almeno un interesse: restituisci solo `name`, `tier` e `address.city`, senza `_id`.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        $or: [
+          {
+            tier: "gold"
+          },
+          {
+            tier: "silver"
+          }
+        ],
+        interests: {
+          $ne: []
+        }
+      }
+  },
+  {
+    $project:
+      /**
+       * specifications: The fields to
+       *   include or exclude.
+       */
+      {
+        name: 1,
+        tier: 1,
+        "address.city": 1,
+        _id: 0
+      }
+  }
+]
 ```
 
 5. Prodotti della categoria `elettronica` con prezzo inferiore a 100, ordinati per prezzo decrescente.
