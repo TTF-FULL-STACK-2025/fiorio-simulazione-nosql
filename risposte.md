@@ -93,7 +93,29 @@
 5. Prodotti della categoria `elettronica` con prezzo inferiore a 100, ordinati per prezzo decrescente.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        category: "elettronica",
+        price: {
+          $lt: 100
+        }
+      }
+  },
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        price: -1
+      }
+  }
+]
 ```
 
 6. Prodotti che hanno il tag `offerta` e stock maggiore di 0.
