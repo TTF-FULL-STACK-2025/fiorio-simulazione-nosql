@@ -38,7 +38,17 @@
 3. Clienti che **non** hanno il campo `phone`.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        phone: {$exists: false}
+      }
+  }
+]
 ```
 
 4. Clienti con `tier` `gold` o `silver` e almeno un interesse: restituisci solo `name`, `tier` e `address.city`, senza `_id`.
