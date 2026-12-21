@@ -525,7 +525,42 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 7. Ricavo (qty × unitPrice) per categoria di prodotto, solo ordini `delivered`, ordinato per ricavo decrescente. (Servono `$unwind` + `$lookup` + `$group`.)
 
 ```json
-
+[
+  {
+    $match: {
+      status: "delivered"
+    }
+  },
+  {
+    $unwind: "$items"
+  },
+  {
+    $lookup: {
+      from: "products",
+      localField: "items.productId",
+      foreignField: "_id",
+      as: "product"
+    }
+  },
+  {
+    $unwind: "$product"
+  },
+  {
+    $group: {
+      _id: "$product.category",
+      ricavo: {
+        $sum: {
+          $multiply: ["$items.qty", "$items.unitPrice"]
+        }
+      }
+    }
+  },
+  {
+    $sort: {
+      ricavo: -1
+    }
+  }
+]
 ```
 
 8. Per ogni tier di cliente: numero di clienti che hanno effettuato almeno un ordine e spesa media per cliente. (Suggerimento: raggruppa prima per cliente, poi per tier.)
