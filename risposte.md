@@ -243,7 +243,30 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 1. Numero di ordini per `status`, ordinati dal più numeroso.
 
 ```json
-
+[
+  {
+    $group:
+      /**
+       * _id: The id of the group.
+       * fieldN: The first field name.
+       */
+      {
+        _id: "$status",
+        totale: {
+          $sum: 1
+        }
+      }
+  },
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        totale: -1
+      }
+  }
+]
 ```
 
 2. Per ogni categoria di prodotto: prezzo medio, prezzo massimo e numero di prodotti. Ordina per prezzo medio decrescente.
