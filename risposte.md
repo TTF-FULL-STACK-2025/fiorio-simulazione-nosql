@@ -566,5 +566,36 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 8. Per ogni tier di cliente: numero di clienti che hanno effettuato almeno un ordine e spesa media per cliente. (Suggerimento: raggruppa prima per cliente, poi per tier.)
 
 ```json
-
+[
+  {
+    $group: {
+      _id: "$customerId",
+      spesaCliente: {
+        $sum: "$total"
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "customers",
+      localField: "_id",
+      foreignField: "_id",
+      as: "customer"
+    }
+  },
+  {
+    $unwind: "$customer"
+  },
+  {
+    $group: {
+      _id: "$customer.tier",
+      numeroClienti: {
+        $sum: 1
+      },
+      spesaMediaPerCliente: {
+        $avg: "$spesaCliente"
+      }
+    }
+  }
+]
 ```
