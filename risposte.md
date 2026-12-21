@@ -409,7 +409,53 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 5. Per ogni ordine, aggiungi i dati del cliente tramite `$lookup`; restituisci solo `_id` dell'ordine, `total` e `name` e `address.city` del cliente. Mostra gli ordini la cui `shippingCity` è **diversa** dalla città di residenza del cliente.
 
 ```json
-
+[
+  {
+    $lookup:
+      /**
+       * from: The target collection.
+       * localField: The local join field.
+       * foreignField: The target join field.
+       * as: The name for the results.
+       * pipeline: Optional pipeline to run on the foreign collection.
+       * let: Optional variables to use in the pipeline field stages.
+       */
+      {
+        from: "customers",
+        localField: "customerId",
+        foreignField: "_id",
+        as: "result"
+      }
+  },
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        $expr: {
+          $ne: ["$shippingCity", { $first: "$result.address.city" }]
+        }
+      }
+  },
+  {
+    $project:
+      /**
+       * specifications: The fields to
+       *   include or exclude.
+       */
+      {
+        _id: 1,
+        total: 1,
+        nome: {
+          $first: "$result.name"
+        },
+        address: {
+          $first: "$result.address.city"
+        }
+      }
+  }
+]
 ```
 
 6. I 5 prodotti più venduti in termini di quantità totale (`$unwind` su `items`, escludi gli ordini annullati), con nome del prodotto e quantità venduta.
