@@ -3,7 +3,9 @@
 1. Tutti i clienti di tier `gold`.
 
 ```json
-
+{
+  tier: "gold"
+}
 ```
 
 2. Clienti con età tra 25 e 40 anni (estremi inclusi) che abitano a `Milano` **oppure** `Roma`.
