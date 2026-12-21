@@ -343,7 +343,67 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 4. I 5 clienti che hanno speso di più (somma di `total`, esclusi gli annullati). Il risultato deve contenere nome del cliente (non solo l'id), numero di ordini e totale speso.
 
 ```json
-
+[
+  {
+    $match:
+      /**
+       * query: The query in MQL.
+       */
+      {
+        status: {
+          $ne: "cancelled"
+        }
+      }
+  },
+  {
+    $group:
+      /**
+       * _id: The id of the group.
+       * fieldN: The first field name.
+       */
+      {
+        _id: "$customerId",
+        SommaTotale: {
+          $sum: "$total"
+        },
+        NumeroOrdini: {
+          $sum: 1
+        }
+      }
+  },
+  {
+    $lookup:
+      /**
+       * from: The target collection.
+       * localField: The local join field.
+       * foreignField: The target join field.
+       * as: The name for the results.
+       * pipeline: Optional pipeline to run on the foreign collection.
+       * let: Optional variables to use in the pipeline field stages.
+       */
+      {
+        from: "customers",
+        localField: "_id",
+        foreignField: "_id",
+        as: "result"
+      }
+  },
+  {
+    $project:
+      /**
+       * specifications: The fields to
+       *   include or exclude.
+       */
+      {
+        _id: 0,
+        nome: {
+          $first: "$result.name"
+        },
+        SommaTotale: 1,
+        NumeroOrdini: 1
+      }
+  }
+]
 ```
 
 5. Per ogni ordine, aggiungi i dati del cliente tramite `$lookup`; restituisci solo `_id` dell'ordine, `total` e `name` e `address.city` del cliente. Mostra gli ordini la cui `shippingCity` è **diversa** dalla città di residenza del cliente.
