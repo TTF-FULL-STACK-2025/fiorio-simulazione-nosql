@@ -272,7 +272,36 @@ Da svolgere in Compass (tab *Aggregations*). Riporta la pipeline completa in `ri
 2. Per ogni categoria di prodotto: prezzo medio, prezzo massimo e numero di prodotti. Ordina per prezzo medio decrescente.
 
 ```json
-
+[
+  {
+    $group:
+      /**
+       * _id: The id of the group.
+       * fieldN: The first field name.
+       */
+      {
+        _id: "$category",
+        PrezzoMedio: {
+          $avg: "$price"
+        },
+        PrezzoMassimo: {
+          $max: "$price"
+        },
+        NumeroProdotti: {
+          $sum: 1
+        }
+      }
+  },
+  {
+    $sort:
+      /**
+       * Provide any number of field/order pairs.
+       */
+      {
+        PrezzoMedio: -1
+      }
+  }
+]
 ```
 
 3. Per ogni mese del 2023 (campo `orderDate`): numero di ordini e incasso totale (`total`), esclusi gli ordini `cancelled`. Ordina per mese crescente.
